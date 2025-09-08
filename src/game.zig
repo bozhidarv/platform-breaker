@@ -75,7 +75,7 @@ fn recalculateRenderFrame(self: *Game) void {
     self.render_rect.y = (@as(f32, @floatFromInt(rl.getRenderHeight())) - self.render_rect.height * self.scale) * 0.5;
 }
 
-pub fn update(self: *Game) void {
+pub fn update(self: *Game, delta_time: f32) void {
     if (rl.isWindowResized() or self.render_rect.x == -1) {
         self.recalculateRenderFrame();
     }
@@ -96,11 +96,11 @@ pub fn update(self: *Game) void {
     }
 
     _ = self.ball.collisionUpdateWithRect(&self.platform.rect);
-    if (self.ball.update()) {
+    if (self.ball.update(delta_time)) {
         self.game_state = .LOST;
     }
 
-    self.platform.update();
+    self.platform.update(delta_time);
 
     var has_point_boxes = false;
     for (0..self.point_boxes.len) |i| {

@@ -1,6 +1,6 @@
 const rl = @import("raylib");
 
-const PLATFORM_SPEED: f32 = 5.0;
+const PLATFORM_SPEED: f32 = 250.0;
 
 const Platform = @This();
 
@@ -28,16 +28,16 @@ pub fn draw(self: *const Platform) void {
     );
 }
 
-pub fn update(self: *Platform) void {
+pub fn update(self: *Platform, delta_time: f32) void { 
     if (rl.isWindowResized()) {
         self.calcY();
     }
 
     if (rl.isKeyDown(.d)) {
-        self.rect.x = if (self.rect.x + self.rect.width + PLATFORM_SPEED > self.render_dimensions.x) self.render_dimensions.x - self.rect.width else self.rect.x + PLATFORM_SPEED;
+        self.rect.x = if (self.rect.x + self.rect.width + (PLATFORM_SPEED * delta_time) > self.render_dimensions.x) self.render_dimensions.x - self.rect.width else self.rect.x + (PLATFORM_SPEED * delta_time);
     }
     if (rl.isKeyDown(.a)) {
-        self.rect.x = if (self.rect.x - PLATFORM_SPEED <= 0) 0 else self.rect.x - PLATFORM_SPEED;
+        self.rect.x = if (self.rect.x - (PLATFORM_SPEED * delta_time) <= 0) 0 else self.rect.x - (PLATFORM_SPEED * delta_time);
     }
 }
 
